@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Beasiswa Pendidikan & PPDB - Ma'had Ali Sabilul Muttaqin JL.KH Ahmad Nur Ali No.01-Pringwulung-Bendunganjati-Pacet-Mojokerto</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page { display: none; }
+        .page.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800 flex flex-col min-h-screen">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="bg-emerald-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
+                <div class="bg-white p-2 rounded-full text-emerald-800 font-bold text-xl w-10 h-10 flex items-center justify-center">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight">MA'HAD ALI SABILUL MUTTAQIN</h1>
+                    <p class="text-xs text-emerald-200">JL.KH Ahmad Nur Ali No.01 Pringwulung, Bendungan Jati, Pacet, Mojokerto</p>
+                </div>
+            </div>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-1">
+                <button onclick="navigateTo('home')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-emerald-700 transition">
+                    <i class="fa-solid fa-house mr-1"></i> Beranda
+                </button>
+                <button onclick="navigateTo('beasiswa-info')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-emerald-700 transition">
+                    <i class="fa-solid fa-file-invoice-dollar mr-1"></i> Rincian Biaya
+                </button>
+                <button onclick="navigateTo('pendaftaran')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-emerald-700 transition">
+                    <i class="fa-solid fa-pen-to-square mr-1"></i> Pendaftaran Beasiswa
+                </button>
+                <button onclick="navigateTo('voucher')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-emerald-700 transition">
+                    <i class="fa-solid fa-ticket mr-1"></i> Voucher & Gelombang
+                </button>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-white focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-emerald-900 border-t border-emerald-700 px-4 pt-2 pb-4 space-y-2">
+            <button onclick="navigateTo('home'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-medium hover:bg-emerald-800">Beranda</button>
+            <button onclick="navigateTo('beasiswa-info'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-medium hover:bg-emerald-800">Rincian Biaya</button>
+            <button onclick="navigateTo('pendaftaran'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-medium hover:bg-emerald-800">Pendaftaran Beasiswa</button>
+            <button onclick="navigateTo('voucher'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-medium hover:bg-emerald-800">Voucher & Gelombang</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6">
+
+        <!-- ==================== PAGE 1: BERANDA ==================== -->
+        <section id="home" class="page active space-y-6">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-emerald-700 to-teal-900 rounded-2xl p-6 md:p-10 text-white shadow-md relative overflow-hidden">
+                <div class="max-w-2xl relative z-10">
+                    <span class="bg-emerald-500/30 text-emerald-200 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-400/30">NSPP: 510335160022</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mt-3 mb-2">Program Beasiswa Pendidikan</h2>
+                    <p class="text-emerald-100 mb-6 text-sm md:text-base">Pondok Pesantren Ma'had Ali Sabilul Muttaqin Pacet, Mojokerto. Menyiapkan generasi unggul, berakhlak mulia, dan berprestasi.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="navigateTo('pendaftaran')" class="bg-amber-400 hover:bg-amber-500 text-emerald-950 font-bold px-5 py-2.5 rounded-lg transition shadow">
+                            <i class="fa-solid fa-paper-plane mr-2"></i> Daftar Sekarang
+                        </button>
+                        <button onclick="navigateTo('beasiswa-info')" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-2.5 rounded-lg backdrop-blur transition border border-white/20">
+                            <i class="fa-solid fa-list-check mr-2"></i> Lihat Rincian Beasiswa
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition">
+                    <div class="text-emerald-600 text-3xl mb-3"><i class="fa-solid fa-award"></i></div>
+                    <h3 class="font-bold text-lg mb-1">Beasiswa Pendidikan</h3>
+                    <p class="text-gray-600 text-sm mb-4">Total beasiswa pendidikan senilai <b>Rp 4.185.000</b> per tahun mencakup SPP, seragam, LKS, dan fasilitas pembelajaran.</p>
+                    <button onclick="navigateTo('beasiswa-info')" class="text-emerald-700 font-semibold text-sm hover:underline">Lihat Komponen &rarr;</button>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition">
+                    <div class="text-emerald-600 text-3xl mb-3"><i class="fa-solid fa-campground"></i></div>
+                    <h3 class="font-bold text-lg mb-1">Fasilitas Pesantren</h3>
+                    <p class="text-gray-600 text-sm mb-4">Rincian kebutuhan santri baru termasuk sarung, jilbab, kitab, al-Qur'an, almari, kasur, dan tempat tinggal.</p>
+                    <button onclick="navigateTo('beasiswa-info')" class="text-emerald-700 font-semibold text-sm hover:underline">Lihat Rincian Pesantren &rarr;</button>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition">
+                    <div class="text-emerald-600 text-3xl mb-3"><i class="fa-solid fa-tags"></i></div>
+                    <h3 class="font-bold text-lg mb-1">Voucher Potongan</h3>
+                    <p class="text-gray-600 text-sm mb-4">Dapatkan voucher potongan biaya pendaftaran & uang gedung hingga Rp 1.200.000 sesuai gelombang daftar.</p>
+                    <button onclick="navigateTo('voucher')" class="text-emerald-700 font-semibold text-sm hover:underline">Cek Jadwal Gelombang &rarr;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2: RINCIAN BIAYA & BEASISWA ==================== -->
+        <section id="beasiswa-info" class="page space-y-6">
+            <div class="border-b pb-4">
+                <h2 class="text-2xl font-bold text-emerald-900">Rincian Beasiswa & Biaya Pendidikan</h2>
+                <p class="text-gray-600 text-sm">Transparansi alokasi Beasiswa Pendidikan dan Pendaftaran Pesantren Ma'had Ali Sabilul Muttaqin</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Beasiswa Pendidikan (Rincian 1 Tahun) -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="bg-emerald-700 text-white px-5 py-4 flex justify-between items-center">
+                        <h3 class="font-bold text-lg"><i class="fa-solid fa-graduation-cap mr-2"></i> Beasiswa Pendidikan (1 Tahun)</h3>
+                        <span class="bg-emerald-900 text-emerald-200 text-xs px-2.5 py-1 rounded-full font-semibold">Subsidi Penuh</span>
+                    </div>
+                    <div class="p-5">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-gray-50 border-b">
+                                <tr>
+                                    <th class="py-2 px-3">Komponen Biaya</th>
+                                    <th class="py-2 px-3 text-right">Nominal</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y text-gray-700">
+                                <tr><td class="py-2 px-3">Sampul Rapot</td><td class="py-2 px-3 text-right">Rp 55.000</td></tr>
+                                <tr><td class="py-2 px-3">STS Ganjil</td><td class="py-2 px-3 text-right">Rp 45.000</td></tr>
+                                <tr><td class="py-2 px-3">SAS Ganjil</td><td class="py-2 px-3 text-right">Rp 70.000</td></tr>
+                                <tr><td class="py-2 px-3">STS Genap</td><td class="py-2 px-3 text-right">Rp 45.000</td></tr>
+                                <tr><td class="py-2 px-3">SAS Genap</td><td class="py-2 px-3 text-right">Rp 70.000</td></tr>
+                                <tr><td class="py-2 px-3">LKS Semester Ganjil</td><td class="py-2 px-3 text-right">Rp 250.000</td></tr>
+                                <tr><td class="py-2 px-3">LKS Semester Genap</td><td class="py-2 px-3 text-right">Rp 250.000</td></tr>
+                                <tr><td class="py-2 px-3">SERAGAM Olahraga</td><td class="py-2 px-3 text-right">Rp 100.000</td></tr>
+                                <tr><td class="py-2 px-3">SERAGAM Lembaga</td><td class="py-2 px-3 text-right">Rp 200.000</td></tr>
+                                <tr><td class="py-2 px-3">Extrakulikuler Semester Ganjil</td><td class="py-2 px-3 text-right">Rp 200.000</td></tr>
+                                <tr><td class="py-2 px-3">Extrakulikuler Semester Genap</td><td class="py-2 px-3 text-right">Rp 200.000</td></tr>
+                                <tr><td class="py-2 px-3">SPP (Rp 50.000 x 12 Bulan)</td><td class="py-2 px-3 text-right">Rp 600.000</td></tr>
+                                <tr><td class="py-2 px-3">Daftar Ulang</td><td class="py-2 px-3 text-right">Rp 300.000</td></tr>
+                                <tr><td class="py-2 px-3">Perawatan / Maintenance</td><td class="py-2 px-3 text-right">Rp 600.000</td></tr>
+                                <tr><td class="py-2 px-3">Jariyah Pembangunan</td><td class="py-2 px-3 text-right">Rp 1.200.000</td></tr>
+                            </tbody>
+                            <tfoot class="border-t font-bold bg-emerald-50 text-emerald-900">
+                                <tr>
+                                    <td class="py-3 px-3">TOTAL BEASISWA 1 TAHUN</td>
+                                    <td class="py-3 px-3 text-right text-base">Rp 4.185.000</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <p class="text-xs text-amber-700 bg-amber-50 p-3 rounded-lg border border-amber-200 mt-4">
+                            <i class="fa-solid fa-circle-info mr-1"></i> <b>Catatan:</b> Beasiswa Pendidikan belum termasuk Kegiatan PHBI/PHBN.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Rincian Pendaftaran Pesantren -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="bg-slate-800 text-white px-5 py-4">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-mosque mr-2"></i> Pendaftaran Pesantren (Awal Masuk)</h3>
+                        </div>
+                        <div class="p-5">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-gray-50 border-b">
+                                    <tr>
+                                        <th class="py-2 px-3">Fasilitas / Perlengkapan</th>
+                                        <th class="py-2 px-3 text-right">Nominal</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y text-gray-700">
+                                    <tr><td class="py-2 px-3">Almamater + Sarung + Jilbab</td><td class="py-2 px-3 text-right">Rp 400.000</td></tr>
+                                    <tr><td class="py-2 px-3">Almari</td><td class="py-2 px-3 text-right">Rp 400.000</td></tr>
+                                    <tr><td class="py-2 px-3">3 Buku Paket Santri</td><td class="py-2 px-3 text-right">Rp 50.000</td></tr>
+                                    <tr><td class="py-2 px-3">Al Qur'an</td><td class="py-2 px-3 text-right">Rp 70.000</td></tr>
+                                    <tr><td class="py-2 px-3">18 Pcs Kitab</td><td class="py-2 px-3 text-right">Rp 275.000</td></tr>
+                                    <tr><td class="py-2 px-3">Kasur + Bantal</td><td class="py-2 px-3 text-right">Rp 200.000</td></tr>
+                                    <tr><td class="py-2 px-3">Biaya Pendaftaran</td><td class="py-2 px-3 text-right">Rp 200.000</td></tr>
+                                    <tr><td class="py-2 px-3">Jariyah Pembangunan</td><td class="py-2 px-3 text-right">Rp 1.200.000</td></tr>
+                                </tbody>
+                                <tfoot class="border-t font-bold bg-slate-100 text-slate-900">
+                                    <tr>
+                                        <td class="py-3 px-3">TOTAL PESANTREN</td>
+                                        <td class="py-3 px-3 text-right text-base">Rp 2.795.000</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                            <p class="text-xs text-blue-700 bg-blue-50 p-3 rounded-lg border border-blue-200 mt-4">
+                                <i class="fa-solid fa-gift mr-1"></i> <b>Potongan Khusus:</b> Jika mengambil Beasiswa, maka Jariyah Pembangunan dan Biaya Pendaftaran akan mendapatkan Voucher/Potongan!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Dibayar 1 Bulan Sekali -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+                        <h4 class="font-bold text-gray-800 border-b pb-2 mb-3"><i class="fa-solid fa-calendar-check text-emerald-600 mr-2"></i> Operational Bulanan (Syahriah & Kos)</h4>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div class="bg-gray-50 p-2.5 rounded border">Kos Makan 2x Sehari: <b>Rp 300.000</b></div>
+                            <div class="bg-gray-50 p-2.5 rounded border">Syahriah 1 Bulan: <b>Rp 150.000</b></div>
+                            <div class="bg-gray-50 p-2.5 rounded border">Listrik: <b>Rp 50.000</b></div>
+                            <div class="bg-gray-50 p-2.5 rounded border">Air Mineral: <b>Rp 20.000</b></div>
+                        </div>
+                        <div class="mt-3 text-right font-bold text-emerald-800 text-sm">
+                            Total Operasional Bulanan: Rp 520.000 / Bulan
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3: VOUCHER & GELOMBANG ==================== -->
+        <section id="voucher" class="page space-y-6">
+            <div class="border-b pb-4">
+                <h2 class="text-2xl font-bold text-emerald-900">Voucher, Potongan & Jadwal Gelombang</h2>
+                <p class="text-gray-600 text-sm">Skema potongan biaya pendaftaran dan jariyah pembangunan berdasarkan periode pendaftaran</p>
+            </div>
+
+            <!-- Gelombang Registration Schedule Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-xl border-l-4 border-emerald-500 shadow-sm">
+                    <span class="text-xs font-bold text-emerald-600 uppercase">Periode 1</span>
+                    <h3 class="font-bold text-lg text-gray-800 mt-1">Gelombang 1</h3>
+                    <p class="text-xs text-gray-500 mb-3"><i class="fa-regular fa-calendar mr-1"></i> 01 Sep - 30 Nov 2026</p>
+                    <ul class="text-xs space-y-1.5 text-gray-600">
+                        <li>• Potongan Pendaftaran: <b>Rp 200.000</b></li>
+                        <li>• Potongan Jariyah: <b>Rp 1.000.000</b></li>
+                    </ul>
+                </div>
+                <div class="bg-white p-5 rounded-xl border-l-4 border-amber-500 shadow-sm">
+                    <span class="text-xs font-bold text-amber-600 uppercase">Periode 2</span>
+                    <h3 class="font-bold text-lg text-gray-800 mt-1">Gelombang 2</h3>
+                    <p class="text-xs text-gray-500 mb-3"><i class="fa-regular fa-calendar mr-1"></i> 01 Des 2026 - 31 Jan 2027</p>
+                    <ul class="text-xs space-y-1.5 text-gray-600">
+                        <li>• Potongan Pendaftaran: <b>Rp 200.000</b></li>
+                        <li>• Potongan Jariyah: <b>Rp 750.000</b></li>
+                    </ul>
+                </div>
+                <div class="bg-white p-5 rounded-xl border-l-4 border-blue-500 shadow-sm">
+                    <span class="text-xs font-bold text-blue-600 uppercase">Periode 3</span>
+                    <h3 class="font-bold text-lg text-gray-800 mt-1">Gelombang 3</h3>
+                    <p class="text-xs text-gray-500 mb-3"><i class="fa-regular fa-calendar mr-1"></i> 01 Feb - 30 Apr 2027</p>
+                    <ul class="text-xs space-y-1.5 text-gray-600">
+                        <li>• Potongan Pendaftaran: <b>Rp 100.000</b></li>
+                        <li>• Potongan Jariyah: <b>Rp 500.000</b></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tabel Voucher Detail -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="px-5 py-4 bg-gray-50 border-b">
+                    <h3 class="font-bold text-gray-800"><i class="fa-solid fa-tags text-emerald-600 mr-2"></i> Rincian Voucher / Beasiswa Pesantren</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-gray-100 text-gray-700">
+                            <tr>
+                                <th class="p-3">Kategori Voucher / Potongan</th>
+                                <th class="p-3 text-right">Besar Voucher / Potongan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y text-gray-600">
+                            <tr>
+                                <td class="p-3">Biaya Pendaftaran Juara Porsadin & Gelombang 1 & 2</td>
+                                <td class="p-3 text-right font-semibold text-emerald-700">Rp 200.000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3">Biaya Pendaftaran Gelombang 3</td>
+                                <td class="p-3 text-right font-semibold text-emerald-700">Rp 100.000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3">Jariyah Pembangunan Juara Porsadin</td>
+                                <td class="p-3 text-right font-semibold text-emerald-700">Rp 1.000.000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3">Jariyah Pembangunan Gelombang 1</td>
+                                <td class="p-3 text-right font-semibold text-emerald-700">Rp 1.000.000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3">Jariyah Pembangunan Gelombang 2</td>
+                                <td class="p-3 text-right font-semibold text-emerald-700">Rp 750.000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3">Jariyah Pembangunan Gelombang 3</td>
+                                <td class="p-3 text-right font-semibold text-emerald-700">Rp 500.000</td>
+                            </tr>
+                            <tr class="bg-emerald-50/50">
+                                <td class="p-3 font-medium text-emerald-900">Gratis Biaya Syahriah Selama 1 Bulan Awal Masuk</td>
+                                <td class="p-3 text-right font-semibold text-emerald-700">Rp 520.000</td>
+                            </tr>
+                            <tr class="bg-emerald-50">
+                                <td class="p-3 font-bold text-emerald-900" colspan="2"><i class="fa-solid fa-building text-emerald-600 mr-2"></i> Gratis Uang Gedung</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 4: PENDAFTARAN & KODE BEASISWA SIDOARJO ==================== -->
+        <section id="pendaftaran" class="page space-y-6">
+            <div class="border-b pb-4">
+                <h2 class="text-2xl font-bold text-emerald-900">Pendaftaran Beasiswa Sidoarjo</h2>
+                <p class="text-gray-600 text-sm">Pilih kode beasiswa cabang perlombaan / kualifikasi wilayah Sidoarjo untuk melakukan pendaftaran online</p>
+            </div>
+
+            <!-- Search & Filter Bar -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200 flex flex-col md:flex-row gap-3 items-center justify-between">
+                <div class="relative w-full md:w-96">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-gray-400"></i>
+                    <input type="text" id="searchInput" onkeyup="filterBeasiswa()" placeholder="Cari cabang / kode beasiswa Sidoarjo..." class="w-full pl-9 pr-4 py-2 border rounded-lg text-sm focus:outline-none focus:border-emerald-600">
+                </div>
+                <div class="text-xs text-gray-500 w-full md:w-auto text-right">
+                    Menampilkan <span id="itemCount" class="font-bold text-emerald-700">42</span> Jalur Beasiswa
+                </div>
+            </div>
+
+            <!-- Table of Beasiswa Codes -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm" id="beasiswaTable">
+                        <thead class="bg-emerald-800 text-white">
+                            <tr>
+                                <th class="p-3 w-16 text-center">NO</th>
+                                <th class="p-3">KODE BEASISWA SIDOARJO</th>
+                                <th class="p-3 text-center w-48">AKSI / LINK FORM</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y text-gray-700" id="tableBody">
+                            <!-- JS Will Render rows dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+            <p class="font-semibold text-slate-300">PONDOK PESANTREN MA'HAD ALI SABILUL MUTTAQIN</p>
+            <p>Jl. KH. Ahmad Nur Ali No. 01 Dusun Pringwulung, Desa Bendungan Jati, Kec. Pacet, Kab. Mojokerto | No. Telp: 081511092777</p>
+            <p class="text-slate-500 pt-2">&copy; 2026 Sistem Prototipe Beasiswa Pendidikan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPT -->
+    <script>
+        // Data Kode Beasiswa dari Dataset Excel KODE Beasiswa Sidoarjo
+        const beasiswaData = [
+            { no: 1, kode: "PORSADIN-SIDOARJO-MTQ-01", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 2, kode: "PORSADIN-SIDOARJO-TAHFIDZJUZ30-01", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 3, kode: "PORSADIN-SIDOARJO-PIDATOBI-01", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 4, kode: "PORSADIN-SIDOARJO-PIDATOBA-01", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 5, kode: "PORSADIN-SIDOARJO-PUISI-01", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 6, kode: "PORSADIN-SIDOARJO-ADZAN-01", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 7, kode: "PORSADIN-SIDOARJO-MurottalWalImla'-01", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 8, kode: "PORSADIN-SIDOARJO-MQK-01", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 9, kode: "PORSADIN-SIDOARJO-CCD-01", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 10, kode: "PORSADIN-SIDOARJO-KALIGRAFI-01", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 11, kode: "PORSADIN-SIDOARJO-SHOLAWAT-01", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 12, kode: "PORSADIN-SIDOARJO-LARISPRINT-01", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 13, kode: "PORSADIN-SIDOARJO-BULUTANGKIS-01", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 14, kode: "PORSADIN-SIDOARJO-TENISMEJA-01", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 15, kode: "PORSADIN-SIDOARJO-MTQ-02", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 16, kode: "PORSADIN-SIDOARJO-TAHFIDZJUZ30-02", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 17, kode: "PORSADIN-SIDOARJO-PIDATOBI-02", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 18, kode: "PORSADIN-SIDOARJO-PIDATOBA-02", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 19, kode: "PORSADIN-SIDOARJO-PUISI-02", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 20, kode: "PORSADIN-SIDOARJO-ADZAN-02", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 21, kode: "PORSADIN-SIDOARJO-MurottalWalImla'-02", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 22, kode: "PORSADIN-SIDOARJO-MQK-02", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 23, kode: "PORSADIN-SIDOARJO-CCD-02", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 24, kode: "PORSADIN-SIDOARJO-KALIGRAFI-02", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 25, kode: "PORSADIN-SIDOARJO-SHOLAWAT-02", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 26, kode: "PORSADIN-SIDOARJO-LARISPRINT-02", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 27, kode: "PORSADIN-SIDOARJO-BULUTANGKIS-02", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 28, kode: "PORSADIN-SIDOARJO-TENISMEJA-02", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 29, kode: "PORSADIN-SIDOARJO-MTQ-03", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 30, kode: "PORSADIN-SIDOARJO-TAHFIDZJUZ30-03", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 31, kode: "PORSADIN-SIDOARJO-PIDATOBI-03", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 32, kode: "PORSADIN-SIDOARJO-PIDATOBA-03", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 33, kode: "PORSADIN-SIDOARJO-PUISI-03", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 34, kode: "PORSADIN-SIDOARJO-ADZAN-03", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 35, kode: "PORSADIN-SIDOARJO-MurottalWalImla'-03", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 36, kode: "PORSADIN-SIDOARJO-MQK-03", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 37, kode: "PORSADIN-SIDOARJO-CCD-03", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 38, kode: "PORSADIN-SIDOARJO-KALIGRAFI-03", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 39, kode: "PORSADIN-SIDOARJO-SHOLAWAT-03", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 40, kode: "PORSADIN-SIDOARJO-LARISPRINT-03", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 41, kode: "PORSADIN-SIDOARJO-BULUTANGKIS-03", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" },
+            { no: 42, kode: "PORSADIN-SIDOARJO-TENISMEJA-03", link: "https://docs.google.com/forms/d/e/1FAIpQLSdsc-l3mua8rUw_hypIlrwaGDzC7JTC8fpueOGmXcsDluChOw/viewform?usp=dialog" }
+        ];
+
+        // SPA Navigation Function
+        function navigateTo(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Render Table Data
+        function renderTable(data) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            
+            data.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-emerald-50/50 transition";
+                tr.innerHTML = `
+                    <td class="p-3 text-center font-medium text-gray-500">${item.no}</td>
+                    <td class="p-3 font-semibold text-emerald-900">${item.kode}</td>
+                    <td class="p-3 text-center">
+                        <a href="${item.link}" target="_blank" class="inline-flex items-center px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded shadow-sm transition">
+                            <i class="fa-solid fa-file-pen mr-1.5"></i> Form Daftar
+                        </a>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            document.getElementById('itemCount').innerText = data.length;
+        }
+
+        // Search Filter
+        function filterBeasiswa() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = beasiswaData.filter(item => item.kode.toLowerCase().includes(query));
+            renderTable(filtered);
+        }
+
+        // Initial Render
+        window.onload = function() {
+            renderTable(beasiswaData);
+        };
+    </script>
+</body>
+</html>
